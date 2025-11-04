@@ -1,0 +1,36 @@
+### Make sure your server is running: npm start
+
+###
+# TEST TASK 3: Improve Resilience (Circuit Breaker)
+#
+# Click "Send Request" below 4-5 times in a row, very quickly.
+# The mock server will start to fail.
+# After 3 failures, you should see the response change to:
+# { "error": "Circuit is open. Try again later." }
+###
+POST http://localhost:3000/addEvent
+Content-Type: application/json
+
+{
+    "name": "Circuit Breaker Test Event",
+    "userId": "1"
+}
+
+###
+# TEST TASK 2: Improve Performance (Promise.all)
+#
+# After running the POST above many times, click "Send Request" below.
+# Even with 5-10 events, this should return almost *instantly*.
+# If it takes several seconds, the N+1 fix isn't working.
+###
+GET http://localhost:3000/getEventsByUserId/1
+
+###
+# (Optional) Get all users
+###
+GET http://localhost:3000/getUsers
+
+###
+# (Optional) Get all events
+###
+GET http://localhost:3000/getEvents
